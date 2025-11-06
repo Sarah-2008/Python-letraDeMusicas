@@ -1,0 +1,4 @@
+from playsound import playsound
+
+playsound("musica.mp3")
+# vai fazer a musica tocar sozinha

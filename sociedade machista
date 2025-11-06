@@ -1,0 +1,42 @@
+import sys
+import threading # faz 2 coisas ao mesmo tempo
+from rich import print # deixa o código bonitinho
+from time import sleep # faz o atraso das letras
+from playsound import playsound # poem musica
+
+def play_music():
+    playsound("musica.mp3")
+
+def printLyrics():
+    lines = [
+        ("Não calo minha voz para defender uma mulher ", 0.08),
+        ("Só um recadinho de leve, recadinho de leve", 0.08),
+        ("Sociedade machista", 0.08),
+        ("Não pensa que me ofende ao me chamar de feminista", 0.10),
+        ("Só um recadinho de leve, recadinho de leve", 0.08),
+    ]
+
+    delays = [0.2, 0.4, 0.4, 0.3, 0.5]
+
+    for i, (text, char_delay) in enumerate(lines):
+        for char in text:
+            if text.lower() == "sociedade machista":
+                print(f"[orange4]{char}[/orange4]", end="")
+            else:
+                print(f"[bold gold3]{char}[/bold gold3]", end="")
+            sys.stdout.flush() # faz o efeito de digitando
+            sleep(char_delay)
+        print()
+        sleep(delays[i])
+
+if __name__ == "__main__": # só roda o que vem aqui se você apertar play neste arquivo
+   
+    music_thread = threading.Thread(target=play_music, daemon=True) # cria uma thread (um “ajudante”) que vai tocar a música junto do programa
+    # daemon=True faz com que a thread pare automaticamente quando o programa principal terminar e target=play_music toca a música
+    music_thread.start()
+
+    # roda a letra enquanto a música toca
+    printLyrics()
+
+    # espera a música terminar antes de encerrar o programa
+    music_thread.join()
